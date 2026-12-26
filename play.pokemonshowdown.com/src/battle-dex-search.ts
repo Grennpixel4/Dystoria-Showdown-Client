@@ -82,11 +82,11 @@ class DexSearch {
 	filters: SearchFilter[] | null = null;
 
 
-	constructor(searchType: SearchType | '' = '', formatid = '' as ID, species = '' as ID) {
-		this.setType(searchType, formatid, species);
-		if (window.room.curTeam.mod) this.dex = Dex.mod(window.room.curTeam.mod);
-
-	}
+constructor(searchType: SearchType | '' = '', formatid = '' as ID, species = '' as ID) {
+	this.setType(searchType, formatid, species);
+	const mod = window.room?.curTeam?.mod;
+	if (mod) this.dex = Dex.mod(mod);
+}
 
 	getTypedSearch(searchType: SearchType | '', format = '' as ID, speciesOrSet: ID | PokemonSet = '' as ID) {
 		if (!searchType) return null;
@@ -407,29 +407,25 @@ class DexSearch {
 			}
 
 						// determine if the element comes from the current mod
-						const table = BattleTeambuilderTable[window.room.curTeam.mod];
+						const mod = window.room?.curTeam?.mod;
+						const table = mod ? BattleTeambuilderTable?.[mod] : null;
 						if (
 							typeIndex === 1 && (!BattlePokedex[id] || BattlePokedex[id].exists === false) &&
-							(!table || !table.overrideDexInfo || id in table.overrideDexInfo === false)
+							(!table || !table.overrideDexInfo || !(id in table.overrideDexInfo))
 						) continue;
 						else if (
 							typeIndex === 5 && (!BattleItems[id] || BattleItems[id].exists === false) &&
-							(!table || !table.overrideItemInfo || id in table.overrideItemInfo === false)
+							(!table || !table.overrideItemInfo || !(id in table.overrideItemInfo))
 						) continue;
 						else if (
 							typeIndex === 4 && (!BattleMovedex[id] || BattleMovedex[id].exists === false) &&
-							(!table || !table.overrideMoveInfo || id in table.overrideMoveInfo === false)
+							(!table || !table.overrideMoveInfo || !(id in table.overrideMoveInfo))
 						) continue;
 						else if (
 							typeIndex === 6 && (!BattleAbilities[id] || BattleAbilities[id].exists === false) &&
-							(!table || !table.overrideAbilityDesc || id in table.overrideAbilityDesc === false)
+							(!table || !table.overrideAbilityDesc || !(id in table.overrideAbilityDesc))
 						) continue;
-						else if (
-							typeIndex === 2 && id.replace(id.charAt(0), id.charAt(0).toUpperCase()) in window.BattleTypeChart === false &&
-							(!table || id.replace(id.charAt(0), id.charAt(0).toUpperCase()) in table.overrideTypeChart === false)
-						) continue;
-
-			if (illegal && typeIndex === searchTypeIndex) {
+						// typeIndex === 2 (Types): do not filter — always show Types + Filter button
 				// Always show illegal results under legal results.
 				// This is done by putting legal results (and the type header)
 				// in bucket 0, and illegal results in the searchType's bucket.
