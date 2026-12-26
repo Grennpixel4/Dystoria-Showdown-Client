@@ -406,26 +406,28 @@ constructor(searchType: SearchType | '' = '', formatid = '' as ID, species = '' 
 				topbufIndex = 2;
 			}
 
-						// determine if the element comes from the current mod
-						const mod = window.room?.curTeam?.mod;
-						const table = mod ? BattleTeambuilderTable?.[mod] : null;
-						if (
-							typeIndex === 1 && (!BattlePokedex[id] || BattlePokedex[id].exists === false) &&
-							(!table || !table.overrideDexInfo || !(id in table.overrideDexInfo))
-						) continue;
-						else if (
-							typeIndex === 5 && (!BattleItems[id] || BattleItems[id].exists === false) &&
-							(!table || !table.overrideItemInfo || !(id in table.overrideItemInfo))
-						) continue;
-						else if (
-							typeIndex === 4 && (!BattleMovedex[id] || BattleMovedex[id].exists === false) &&
-							(!table || !table.overrideMoveInfo || !(id in table.overrideMoveInfo))
-						) continue;
-						else if (
-							typeIndex === 6 && (!BattleAbilities[id] || BattleAbilities[id].exists === false) &&
-							(!table || !table.overrideAbilityDesc || !(id in table.overrideAbilityDesc))
-						) continue;
-						// typeIndex === 2 (Types): do not filter — always show Types + Filter button
+			// determine if the element comes from the current mod
+			const mod = window.room?.curTeam?.mod;
+			const table = mod ? BattleTeambuilderTable?.[mod] : null;
+			if (
+				typeIndex === 1 && (!BattlePokedex[id] || BattlePokedex[id].exists === false) &&
+				(!table || !table.overrideDexInfo || !(id in table.overrideDexInfo))
+			) continue;
+			else if (
+				typeIndex === 5 && (!BattleItems[id] || BattleItems[id].exists === false) &&
+				(!table || !table.overrideItemInfo || !(id in table.overrideItemInfo))
+			) continue;
+			else if (
+				typeIndex === 4 && (!BattleMovedex[id] || BattleMovedex[id].exists === false) &&
+				(!table || !table.overrideMoveInfo || !(id in table.overrideMoveInfo))
+			) continue;
+			else if (
+				typeIndex === 6 && (!BattleAbilities[id] || BattleAbilities[id].exists === false) &&
+				(!table || !table.overrideAbilityDesc || !(id in table.overrideAbilityDesc))
+			) continue;
+			// typeIndex === 2 (Types): do not filter — always show Types + Filter button
+
+			if (illegal && typeIndex === searchTypeIndex) {
 				// Always show illegal results under legal results.
 				// This is done by putting legal results (and the type header)
 				// in bucket 0, and illegal results in the searchType's bucket.
