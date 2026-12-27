@@ -82,11 +82,11 @@ class DexSearch {
 	filters: SearchFilter[] | null = null;
 
 
-	constructor(searchType: SearchType | '' = '', formatid = '' as ID, species = '' as ID) {
-		this.setType(searchType, formatid, species);
-		if (window.room.curTeam.mod) this.dex = Dex.mod(window.room.curTeam.mod);
-
-	}
+constructor(searchType: SearchType | '' = '', formatid = '' as ID, species = '' as ID) {
+	this.setType(searchType, formatid, species);
+	const mod = window.room?.curTeam?.mod;
+	if (mod) this.dex = Dex.mod(mod);
+}
 
 	getTypedSearch(searchType: SearchType | '', format = '' as ID, speciesOrSet: ID | PokemonSet = '' as ID) {
 		if (!searchType) return null;
@@ -406,28 +406,26 @@ class DexSearch {
 				topbufIndex = 2;
 			}
 
-						// determine if the element comes from the current mod
-						const table = BattleTeambuilderTable[window.room.curTeam.mod];
-						if (
-							typeIndex === 1 && (!BattlePokedex[id] || BattlePokedex[id].exists === false) &&
-							(!table || !table.overrideDexInfo || id in table.overrideDexInfo === false)
-						) continue;
-						else if (
-							typeIndex === 5 && (!BattleItems[id] || BattleItems[id].exists === false) &&
-							(!table || !table.overrideItemInfo || id in table.overrideItemInfo === false)
-						) continue;
-						else if (
-							typeIndex === 4 && (!BattleMovedex[id] || BattleMovedex[id].exists === false) &&
-							(!table || !table.overrideMoveInfo || id in table.overrideMoveInfo === false)
-						) continue;
-						else if (
-							typeIndex === 6 && (!BattleAbilities[id] || BattleAbilities[id].exists === false) &&
-							(!table || !table.overrideAbilityDesc || id in table.overrideAbilityDesc === false)
-						) continue;
-						else if (
-							typeIndex === 2 && id.replace(id.charAt(0), id.charAt(0).toUpperCase()) in window.BattleTypeChart === false &&
-							(!table || id.replace(id.charAt(0), id.charAt(0).toUpperCase()) in table.overrideTypeChart === false)
-						) continue;
+			// determine if the element comes from the current mod
+			const mod = window.room?.curTeam?.mod;
+			const table = mod ? BattleTeambuilderTable?.[mod] : null;
+			if (
+				typeIndex === 1 && (!BattlePokedex[id] || BattlePokedex[id].exists === false) &&
+				(!table || !table.overrideDexInfo || !(id in table.overrideDexInfo))
+			) continue;
+			else if (
+				typeIndex === 5 && (!BattleItems[id] || BattleItems[id].exists === false) &&
+				(!table || !table.overrideItemInfo || !(id in table.overrideItemInfo))
+			) continue;
+			else if (
+				typeIndex === 4 && (!BattleMovedex[id] || BattleMovedex[id].exists === false) &&
+				(!table || !table.overrideMoveInfo || !(id in table.overrideMoveInfo))
+			) continue;
+			else if (
+				typeIndex === 6 && (!BattleAbilities[id] || BattleAbilities[id].exists === false) &&
+				(!table || !table.overrideAbilityDesc || !(id in table.overrideAbilityDesc))
+			) continue;
+			// typeIndex === 2 (Types): do not filter — always show Types + Filter button
 
 			if (illegal && typeIndex === searchTypeIndex) {
 				// Always show illegal results under legal results.
