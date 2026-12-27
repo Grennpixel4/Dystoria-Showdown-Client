@@ -40,7 +40,7 @@ function cobblemonReplay(array $battle): ?array {
 	$log = preg_replace_callback("/$uuid/", fn($m) => $playerNames[$m[0]] ?? $pokemonNames[$m[0]] ?? $m[0], $log);
 
 	preg_match_all('/^\|player\|p\d\|([^|\n]+)/m', $log, $players);
-	if (count($players[1]) < 2 || !preg_match('/^\|(win\||tie)/m', $log)) return null;
+	if (count($players[1]) < 2 || !preg_match('/^\|(win\||tie$)/m', $log)) return null;
 
 	return ['format' => $format, 'players' => $players[1], 'log' => $log];
 }
