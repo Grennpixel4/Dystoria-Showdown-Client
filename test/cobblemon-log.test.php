@@ -21,6 +21,11 @@ $renamed = $battle;
 $renamed['showdownMessages'][] = "update\n|-extremelyeffective|p2a: x\n|-mostlyineffective|p2a: x\n|-nothing";
 check(str_ends_with(cobblemonReplay($renamed)['log'], "|-supereffective|p2a: x\n|-resisted|p2a: x\n|-activate||move: Splash"), 'Cobblemon-only actions use names the viewer knows');
 
+$cutName = $battle;
+$cutName['showdownMessages'] = str_replace('|Pikachu,', '|Charring Fangs,', $battle['showdownMessages']);
+$cutName['pokemonUUIDMap'] = str_replace('Sparky', 'Charring Fan', $battle['pokemonUUIDMap']);
+check(str_contains(cobblemonReplay($cutName)['log'], '|move|p1a: Charring Fangs|'), 'cut species names are restored');
+
 $badNames = $battle;
 $badNames['pokemonUUIDMap'] = array_map(fn() => "A|B\n|raw|<b>", $battle['pokemonUUIDMap']);
 check(!str_contains(cobblemonReplay($badNames)['log'], '|raw|'), 'nicknames are stripped of log separators');
