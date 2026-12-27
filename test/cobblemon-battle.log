@@ -1,0 +1,30 @@
+|t:|1798348819
+|gametype|singles
+|player|p1|ReplayTestA||
+|player|p2|ReplayTestB||
+|teamsize|p1|1
+|teamsize|p2|1
+|gen|9
+|tier|Cobblemon Singles
+|
+|t:|1798348819
+|start
+|switch|p1a: Sparky|Pikachu, L60, F, shiny|100/100
+|switch|p2a: Vulpix|Vulpix-Alola, L30, F|100/100
+|turn|1
+|
+|t:|1798348819
+|move|p1a: Sparky|Thunder|p2a: Vulpix|[miss]
+|-miss|p1a: Sparky|p2a: Vulpix
+|move|p2a: Vulpix|Extrasensory|p1a: Sparky
+|-damage|p1a: Sparky|92/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798348820
+|move|p1a: Sparky|Thunder|p2a: Vulpix
+|-damage|p2a: Vulpix|0 fnt
+|faint|p2a: Vulpix
+|
+|win|ReplayTestA

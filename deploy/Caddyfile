@@ -7,6 +7,23 @@
 		file_server
 	}
 
+	# CobblemonTools mod: only replays are ours
+	handle_path /ct/* {
+		@upload path /api/v1/replays
+		handle @upload {
+			rewrite * /cobblemon-upload.php
+			php_fastcgi unix//run/php/php-fpm.sock
+		}
+		handle /api/* {
+			reverse_proxy https://cobblemon.tools {
+				header_up Host {upstream_hostport}
+			}
+		}
+		handle {
+			redir https://cobblemon.tools{uri}
+		}
+	}
+
 	@api path_regexp api ^/api/replays/(recent|search|searchprivate)$
 	rewrite @api /api.php?action={re.api.1}&{query}
 
