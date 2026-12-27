@@ -1595,8 +1595,9 @@ export class BattleScene implements BattleSceneStub {
 			const url = BattleEffects[i].url;
 			if (url) this.preloadImage(url);
 		}
-		this.preloadImage(Dex.resourcePrefix + 'sprites/ani/substitute.gif');
-		this.preloadImage(Dex.resourcePrefix + 'sprites/ani-back/substitute.gif');
+		for (const isFront of [true, false]) {
+			this.preloadImage(Dex.getSpriteData('substitute', isFront, {gen: this.gen, mod: this.mod}).url!);
+		}
 	}
 	rollBgm() {
 		this.setBgm(1 + this.numericId % 15);

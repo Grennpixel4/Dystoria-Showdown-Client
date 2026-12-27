@@ -295,6 +295,11 @@ async function updateSizes() {
 	const upstream = parseRemote(remoteText, 'BattlePokemonSprites');
 	const remoteBWText = await fetchRemote('pokedex-mini-bw.js');
 
+	const substitute = {exists: false};
+	addExactSizes(substitute, 'substitute');
+	if (substitute.front) substitute.sc = MIN_SCALE;
+	else Object.assign(substitute, upstream.substitute, {ps: 1});
+
 	let buf = `/*
 DO NOT EDIT
 
@@ -306,8 +311,8 @@ Rows marked \`ps:1\` fall back to upstream Pokemon Showdown's own sprites.
 */
 
 exports.BattlePokemonSprites = {
-	substitute:{exists:false, front:{w:34, h:39}, back:{w:37, h:38}},
 `;
+	buf += rowToString('substitute', substitute);
 
 	const seen = new Set();
 	const rows = [];
